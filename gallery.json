@@ -1,6 +1,61 @@
 {
   "tournaments": [
 	{
+      "title": "Torneo del 28 Novembre",
+      "date": "2026-11-28",
+      "location": "PalaUno, Milano",
+      "albumUrl": "https://drive.google.com/drive/folders/14AkOn9xlwOy9ngTK14Cfh7uZXSDpzVVj?usp=sharing",
+      "photos": [
+        "https://drive.google.com/file/d/1oGx6oOM7_nPWLL9VjFxfzqoRbHMVT2di/view?usp=sharing",
+        "https://drive.google.com/file/d/1u_VVnlck64SKq20nB75CU1fc6PUn4jtJ/view?usp=sharing",
+        "https://drive.google.com/file/d/1u3ZCHa2ZNne73bBJdV22ThHVKSunLhP3/view?usp=sharing"
+        "https://drive.google.com/file/d/1PjVRK89sAlP4V7TmY0emFP8ifWWzmJFF/view?usp=sharing"
+        "https://drive.google.com/file/d/1orPQQhK6Eevi_gsVqtrtPmfPyp5yTekH/view?usp=sharing"
+      ],
+      "results": [
+        {
+          "category": "Gold",
+          "podium": [
+            {
+              "position": 1,
+              "team": "Arrosticini Team",
+              "players": ["Gliorio", "Pecilli"]
+            },
+            {
+              "position": 2,
+              "team": "I Pesaresi",
+              "players": ["Barilari", "Pacini"]
+            },
+            {
+              "position": 3,
+              "team": "Petrini-Api",
+              "players": ["Api", "Petrini"]
+            }
+          ]
+        },
+        {
+          "category": "Silver",
+          "podium": [
+            {
+              "position": 1,
+              "team": "PokèAspettative",
+              "players": ["Casati", "Sigot"]
+            },
+            {
+              "position": 2,
+              "team": "I Raccattati",
+              "players": ["Mantovani", "Perico"]
+            },
+            {
+              "position": 3,
+              "team": "",
+              "players": []
+            }
+          ]
+        }
+      ]
+    },
+	{
       "title": "Torneo Winter Warm-Up",
       "date": "2026-11-14",
       "location": "PalaUno, Milano",
