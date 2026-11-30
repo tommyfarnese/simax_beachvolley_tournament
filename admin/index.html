@@ -643,8 +643,10 @@
         <div class="field"><label for="tournament-order">Ordine</label><input class="control" id="tournament-order" type="number" min="0" value="1" required></div>
         <div class="field wide"><label for="tournament-form-url">Link Google Form</label><input class="control" id="tournament-form-url" type="url"></div>
         <div class="field wide"><label for="tournament-single-registration-form-url">Link Google Form iscrizione singola</label><input class="control" id="tournament-single-registration-form-url" type="url"></div>
+        <div class="field wide"><label for="tournament-single-waitlist-url">Link lista d'attesa iscrizione singola</label><input class="control" id="tournament-single-waitlist-url" type="url"></div>
         <div class="field wide"><label for="tournament-waitlist-url">Link lista d'attesa</label><input class="control" id="tournament-waitlist-url" type="url"></div>
         <div class="field"><label for="tournament-form-id">Google Form ID</label><input class="control" id="tournament-form-id"></div>
+        <label class="check-field"><input type="checkbox" id="tournament-sold-out"> Torneo sold out</label>
         <label class="check-field"><input type="checkbox" id="tournament-active" checked> Torneo attivo</label>
       </div>
       <div class="dialog-actions"><button class="btn btn-ghost" type="button" data-close>Annulla</button><button class="btn btn-primary" type="submit"><i data-lucide="save" class="icon"></i> Salva</button></div>
@@ -1595,9 +1597,11 @@
           'tournament-price': item.price, 'tournament-max': item.maxTeams, 'tournament-min-players': item.minPlayers,
           'tournament-order': item.sortOrder, 'tournament-form-url': item.formUrl,
           'tournament-single-registration-form-url': item.singleRegistrationFormUrl,
+          'tournament-single-waitlist-url': item.singleWaitlistFormUrl,
           'tournament-waitlist-url': item.waitlistFormUrl, 'tournament-form-id': item.googleFormId
         };
         Object.entries(values).forEach(([id, value]) => { document.getElementById(id).value = value ?? ''; });
+        document.getElementById('tournament-sold-out').checked = item.isSoldOut;
         document.getElementById('tournament-active').checked = item.isActive;
       } else {
         document.getElementById('tournament-order').value = tournaments.filter(t => t.eventId === eventId).length + 1;
@@ -1648,8 +1652,10 @@
         minPlayers: Number(fieldValue('tournament-min-players')),
         formUrl: fieldValue('tournament-form-url'),
         singleRegistrationFormUrl: fieldValue('tournament-single-registration-form-url'),
+        singleWaitlistFormUrl: fieldValue('tournament-single-waitlist-url'),
         waitlistFormUrl: fieldValue('tournament-waitlist-url'),
         googleFormId: fieldValue('tournament-form-id'),
+        isSoldOut: document.getElementById('tournament-sold-out').checked,
         isActive: document.getElementById('tournament-active').checked
       };
       try {

@@ -2737,8 +2737,9 @@
               : String(tournament.playersLabel || '').trim(),
             formUrl: String(tournament.formUrl || '').trim(),
             singleRegistrationFormUrl: String(tournament.singleRegistrationFormUrl || '').trim(),
+            singleWaitlistFormUrl: String(tournament.singleWaitlistFormUrl || '').trim(),
             waitlistFormUrl: String(tournament.waitlistFormUrl || '').trim(),
-            defaultStatus: tournament.defaultStatus ? String(tournament.defaultStatus) : 'OPEN',
+            defaultStatus: tournament.defaultStatus ? String(tournament.defaultStatus) : (tournament.isSoldOut ? 'SOLD_OUT' : 'OPEN'),
             availableSpots: Number.isFinite(tournament.availableSpots) ? tournament.availableSpots : null,
             waitlistCount: Number.isFinite(tournament.waitlistCount) ? tournament.waitlistCount : 0
           }))
@@ -2804,7 +2805,7 @@ ${renderTournamentInfoGrid(tournament)}
           <button class="btn-primary js-register-btn" data-tournament-id="${escapeHtml(tournament.id)}" data-title="${T('tournaments.teamRegistration', 'Iscrizione Squadra')} ${name}" data-form-url="${escapeHtml(tournament.formUrl)}" data-waitlist-title="${T('tournaments.waitlist', 'Lista d\'Attesa')} ${name}" data-waitlist-form-url="${escapeHtml(tournament.waitlistFormUrl)}" onclick="handleRegisterClick(this)">
             <i class="fas fa-pen-to-square"></i> ${T('tournaments.teamRegistration', 'Iscrizione Squadra')}
           </button>
-          ${tournament.singleRegistrationFormUrl ? `<button class="btn-primary btn-single-register" data-single-title="${T('tournaments.singleRegistration', 'Iscrizione Singola')} ${name}" data-single-form-url="${escapeHtml(tournament.singleRegistrationFormUrl)}" onclick="handleSingleRegisterClick(this)"><i class="fas fa-user-plus"></i> ${T('tournaments.singleRegistration', 'Iscrizione Singola')}</button>` : ''}
+          ${tournament.singleRegistrationFormUrl || tournament.singleWaitlistFormUrl ? `<button class="btn-primary btn-single-register" data-tournament-id="${escapeHtml(tournament.id)}" data-single-title="${T('tournaments.singleRegistration', 'Iscrizione Singola')} ${name}" data-single-form-url="${escapeHtml(tournament.singleRegistrationFormUrl)}" data-single-waitlist-title="${T('tournaments.waitlist', 'Lista d\'Attesa')} ${name}" data-single-waitlist-form-url="${escapeHtml(tournament.singleWaitlistFormUrl)}" onclick="handleSingleRegisterClick(this)"><i class="fas fa-user-plus"></i> ${T('tournaments.singleRegistration', 'Iscrizione Singola')}</button>` : ''}
         </div>
       </div>`;
   }
@@ -3048,8 +3049,12 @@ ${renderTournamentInfoGrid(tournament)}
   }
 
   function hasWaitlistForm(tournamentId) {
-    return Array.from(document.querySelectorAll('.js-register-btn[data-tournament-id="' + tournamentId + '"]'))
-      .some((button) => String(button.dataset.waitlistFormUrl || '').trim());
+    const buttons = document.querySelectorAll(
+      '.js-register-btn[data-tournament-id="' + tournamentId + '"], .btn-single-register[data-tournament-id="' + tournamentId + '"]'
+    );
+    return Array.from(buttons).some((button) =>
+      String(button.dataset.waitlistFormUrl || button.dataset.singleWaitlistFormUrl || '').trim()
+    );
   }
 
   function updateWaitlistCountUI() {
@@ -3155,6 +3160,26 @@ ${renderTournamentInfoGrid(tournament)}
     button.setAttribute('aria-label', title);
   }
 
+  function setSingleButtonSoldOut(button) {
+    const waitlistUrl = String(button.dataset.singleWaitlistFormUrl || '').trim();
+    button.disabled = !waitlistUrl;
+    button.classList.toggle('disabled', !waitlistUrl);
+    button.setAttribute('aria-disabled', String(!waitlistUrl));
+    button.innerHTML = waitlistUrl
+      ? '<i class="fas fa-user-clock"></i> ' + escapeHtml(T('tournaments.joinWaitlist', 'Iscriviti in Lista d\'Attesa'))
+      : '<i class="fas fa-ban"></i> Sold Out';
+    button.hidden = false;
+  }
+
+  function setSingleButtonOpen(button) {
+    const formUrl = String(button.dataset.singleFormUrl || '').trim();
+    button.hidden = !formUrl;
+    button.disabled = false;
+    button.classList.remove('disabled');
+    button.setAttribute('aria-disabled', 'false');
+    button.innerHTML = '<i class="fas fa-user-plus"></i> ' + escapeHtml(T('tournaments.singleRegistration', 'Iscrizione Singola'));
+  }
+
   function updateGlobalEventBadge() {
     const dynamicBadges = document.querySelectorAll('.js-event-status[data-event-id]');
     const badges = dynamicBadges.length > 0 ? dynamicBadges : [document.getElementById('status-global-ev1')].filter(Boolean);
@@ -3189,6 +3214,14 @@ ${renderTournamentInfoGrid(tournament)}
         setButtonSoldOut(button);
       } else {
         setButtonOpen(button);
+      }
+    });
+
+    document.querySelectorAll('.btn-single-register[data-tournament-id]').forEach(button => {
+      if (isTournamentSoldOut(button.dataset.tournamentId)) {
+        setSingleButtonSoldOut(button);
+      } else {
+        setSingleButtonOpen(button);
       }
     });
 
@@ -3232,6 +3265,14 @@ ${renderTournamentInfoGrid(tournament)}
   }
 
   function handleSingleRegisterClick(button) {
+    if (isTournamentSoldOut(button?.dataset?.tournamentId)) {
+      const waitlistUrl = String(button.dataset.singleWaitlistFormUrl || '').trim();
+      if (!waitlistUrl) return;
+      const title = button.dataset.singleWaitlistTitle || T('tournaments.waitlist', 'Lista d\'Attesa');
+      openModal(title, waitlistUrl);
+      return;
+    }
+
     const formUrl = String(button?.dataset?.singleFormUrl || '').trim();
     if (!formUrl) return;
     openModal(button.dataset.singleTitle || T('tournaments.singleRegistration', 'Iscrizione Singola'), formUrl);
