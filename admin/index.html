@@ -647,6 +647,9 @@
         <div class="field wide"><label for="tournament-waitlist-url">Link lista d'attesa</label><input class="control" id="tournament-waitlist-url" type="url"></div>
         <div class="field"><label for="tournament-form-id">Google Form ID</label><input class="control" id="tournament-form-id"></div>
         <label class="check-field"><input type="checkbox" id="tournament-sold-out"> Torneo sold out</label>
+        <label class="check-field"><input type="checkbox" id="tournament-team-waitlist"> Squadra in lista d'attesa</label>
+        <label class="check-field"><input type="checkbox" id="tournament-single-waitlist"> Singolo in lista d'attesa</label>
+        <p class="wide">I due flag sono indipendenti. Sold out chiude entrambe le iscrizioni; senza il relativo link d'attesa il pulsante viene disabilitato.</p>
         <label class="check-field"><input type="checkbox" id="tournament-active" checked> Torneo attivo</label>
       </div>
       <div class="dialog-actions"><button class="btn btn-ghost" type="button" data-close>Annulla</button><button class="btn btn-primary" type="submit"><i data-lucide="save" class="icon"></i> Salva</button></div>
@@ -1602,6 +1605,8 @@
         };
         Object.entries(values).forEach(([id, value]) => { document.getElementById(id).value = value ?? ''; });
         document.getElementById('tournament-sold-out').checked = item.isSoldOut;
+        document.getElementById('tournament-team-waitlist').checked = item.teamWaitlistEnabled;
+        document.getElementById('tournament-single-waitlist').checked = item.singleWaitlistEnabled;
         document.getElementById('tournament-active').checked = item.isActive;
       } else {
         document.getElementById('tournament-order').value = tournaments.filter(t => t.eventId === eventId).length + 1;
@@ -1656,6 +1661,8 @@
         waitlistFormUrl: fieldValue('tournament-waitlist-url'),
         googleFormId: fieldValue('tournament-form-id'),
         isSoldOut: document.getElementById('tournament-sold-out').checked,
+        teamWaitlistEnabled: document.getElementById('tournament-team-waitlist').checked,
+        singleWaitlistEnabled: document.getElementById('tournament-single-waitlist').checked,
         isActive: document.getElementById('tournament-active').checked
       };
       try {

@@ -2740,6 +2740,8 @@
             singleWaitlistFormUrl: String(tournament.singleWaitlistFormUrl || '').trim(),
             waitlistFormUrl: String(tournament.waitlistFormUrl || '').trim(),
             defaultStatus: tournament.defaultStatus ? String(tournament.defaultStatus) : (tournament.isSoldOut ? 'SOLD_OUT' : 'OPEN'),
+            teamWaitlistEnabled: tournament.teamWaitlistEnabled === true,
+            singleWaitlistEnabled: tournament.singleWaitlistEnabled === true,
             availableSpots: Number.isFinite(tournament.availableSpots) ? tournament.availableSpots : null,
             waitlistCount: Number.isFinite(tournament.waitlistCount) ? tournament.waitlistCount : 0
           }))
@@ -2756,6 +2758,8 @@
       event.tournaments.forEach((tournament) => {
         TOURNAMENT_STATUS_FALLBACK[tournament.id] = {
           status: tournament.defaultStatus || 'OPEN',
+          teamWaitlistEnabled: tournament.teamWaitlistEnabled,
+          singleWaitlistEnabled: tournament.singleWaitlistEnabled,
           availableSpots: Number.isFinite(tournament.availableSpots) ? tournament.availableSpots : null,
           maxSpots: tournament.maxTeams,
           waitlistCount: Number.isFinite(tournament.waitlistCount) ? tournament.waitlistCount : 0
@@ -3045,7 +3049,14 @@ ${renderTournamentInfoGrid(tournament)}
 
   function isTournamentSoldOut(tournamentId) {
     const tournamentData = tournamentStatusMap[tournamentId] || {};
-    return normalizeStatus(tournamentData.status) === 'SOLD_OUT';
+    return normalizeStatus(tournamentData.status) === 'SOLD_OUT' ||
+      (tournamentData.teamWaitlistEnabled === true && tournamentData.singleWaitlistEnabled === true);
+  }
+
+  function isRegistrationWaitlist(tournamentId, single = false) {
+    const tournamentData = tournamentStatusMap[tournamentId] || {};
+    return normalizeStatus(tournamentData.status) === 'SOLD_OUT' ||
+      (single ? tournamentData.singleWaitlistEnabled === true : tournamentData.teamWaitlistEnabled === true);
   }
 
   function hasWaitlistForm(tournamentId) {
@@ -3053,6 +3064,7 @@ ${renderTournamentInfoGrid(tournament)}
       '.js-register-btn[data-tournament-id="' + tournamentId + '"], .btn-single-register[data-tournament-id="' + tournamentId + '"]'
     );
     return Array.from(buttons).some((button) =>
+      isRegistrationWaitlist(tournamentId, button.classList.contains('btn-single-register')) &&
       String(button.dataset.waitlistFormUrl || button.dataset.singleWaitlistFormUrl || '').trim()
     );
   }
@@ -3062,15 +3074,13 @@ ${renderTournamentInfoGrid(tournament)}
       const tournamentId = label.dataset.tournamentId;
       const tournamentData = tournamentStatusMap[tournamentId] || {};
       const waitlistCount = Number.isFinite(tournamentData.waitlistCount) ? Math.max(0, tournamentData.waitlistCount) : 0;
-      const isSoldOut = isTournamentSoldOut(tournamentId);
-
-      if (!isSoldOut || !hasWaitlistForm(tournamentId)) {
+      if (!hasWaitlistForm(tournamentId)) {
         label.textContent = T('tournaments.waitlistInactive', 'Lista d\'Attesa: non attiva');
         label.classList.add('hidden');
         return;
       }
 
-      if (waitlistCount > 0) {
+      if (waitlistCount > 0 && isRegistrationWaitlist(tournamentId)) {
         label.textContent = waitlistCount === 1
           ? T('tournaments.waitlistOne', '{count} squadra in Lista d\'Attesa', { count: waitlistCount })
           : T('tournaments.waitlistMany', '{count} squadre in Lista d\'Attesa', { count: waitlistCount });
@@ -3083,7 +3093,7 @@ ${renderTournamentInfoGrid(tournament)}
 
     document.querySelectorAll('.js-waitlist-note[data-tournament-id]').forEach((note) => {
       const tournamentId = note.dataset.tournamentId;
-      const shouldShow = isTournamentSoldOut(tournamentId) && hasWaitlistForm(tournamentId);
+      const shouldShow = hasWaitlistForm(tournamentId);
       note.classList.toggle('hidden', !shouldShow);
     });
   }
@@ -3166,7 +3176,7 @@ ${renderTournamentInfoGrid(tournament)}
     button.classList.toggle('disabled', !waitlistUrl);
     button.setAttribute('aria-disabled', String(!waitlistUrl));
     button.innerHTML = waitlistUrl
-      ? '<i class="fas fa-user-clock"></i> ' + escapeHtml(T('tournaments.joinWaitlist', 'Iscriviti in Lista d\'Attesa'))
+      ? '<i class="fas fa-user-clock"></i> ' + escapeHtml(T('tournaments.joinSingleWaitlist', 'Iscriviti alla lista d\'attesa singola'))
       : '<i class="fas fa-ban"></i> Sold Out';
     button.hidden = false;
   }
@@ -3210,7 +3220,7 @@ ${renderTournamentInfoGrid(tournament)}
   function applyTournamentStatuses() {
     document.querySelectorAll('.js-register-btn[data-tournament-id]').forEach(button => {
       const tournamentId = button.dataset.tournamentId;
-      if (isTournamentSoldOut(tournamentId)) {
+      if (isRegistrationWaitlist(tournamentId)) {
         setButtonSoldOut(button);
       } else {
         setButtonOpen(button);
@@ -3218,7 +3228,7 @@ ${renderTournamentInfoGrid(tournament)}
     });
 
     document.querySelectorAll('.btn-single-register[data-tournament-id]').forEach(button => {
-      if (isTournamentSoldOut(button.dataset.tournamentId)) {
+      if (isRegistrationWaitlist(button.dataset.tournamentId, true)) {
         setSingleButtonSoldOut(button);
       } else {
         setSingleButtonOpen(button);
@@ -3250,7 +3260,7 @@ ${renderTournamentInfoGrid(tournament)}
     const waitlistUrl = String(button.dataset.waitlistFormUrl || '').trim();
     const formUrl = button.dataset.formUrl;
 
-    if (isTournamentSoldOut(tournamentId)) {
+    if (isRegistrationWaitlist(tournamentId)) {
       if (waitlistUrl) {
         const waitlistName = T('tournaments.waitlist', 'Lista d\'Attesa');
         const title = button.dataset.waitlistTitle || (button.dataset.title ? waitlistName + ' – ' + button.dataset.title : waitlistName);
@@ -3265,7 +3275,7 @@ ${renderTournamentInfoGrid(tournament)}
   }
 
   function handleSingleRegisterClick(button) {
-    if (isTournamentSoldOut(button?.dataset?.tournamentId)) {
+    if (isRegistrationWaitlist(button?.dataset?.tournamentId, true)) {
       const waitlistUrl = String(button.dataset.singleWaitlistFormUrl || '').trim();
       if (!waitlistUrl) return;
       const title = button.dataset.singleWaitlistTitle || T('tournaments.waitlist', 'Lista d\'Attesa');

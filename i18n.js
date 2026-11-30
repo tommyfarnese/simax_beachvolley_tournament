@@ -78,6 +78,7 @@
     'tournaments.singleRegistration': 'Individual registration',
     'tournaments.waitlist': 'Waiting list',
     'tournaments.joinWaitlist': 'Join the waiting list',
+    'tournaments.joinSingleWaitlist': 'Join the individual waiting list',
     'tournaments.waitlistInactive': 'Waiting list: not active',
     'tournaments.waitlistActive': 'Waiting list active',
     'tournaments.waitlistOne': '{count} team on the waiting list',
