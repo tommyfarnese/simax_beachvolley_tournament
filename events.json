@@ -31,9 +31,11 @@
           "MinPlayers": 2,
           "FormUrl": "https://docs.google.com/forms/d/e/1FAIpQLScL0jK0jPWtioCCMrLTe5c3Jfkk11DH1CIgFDnqsO5jBjq9Qg/viewform?usp=header",
           "SingleRegistrationFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfKjKIhjOLHn_3VRaXnwxydEHrtk1OTAMNFj5T_UwVVOpnheQ/viewform?usp=header",
-          "SingleWaitlistFormUrl": "",
+          "SingleWaitlistFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeG7staO3Gpck2WR8AeycHRO780joPkfJ0yTj7AiBrc2eWI5g/viewform?usp=header",
           "WaitlistFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSd-bKHKNdkWr-TpaaqgwK5ve5_UrKTlzuHGzYlhShPgICHDig/viewform?usp=header",
           "DefaultStatus": "OPEN",
+          "TeamWaitlistEnabled": true,
+          "SingleWaitlistEnabled": false,
           "Category": {
             "Id": 3,
             "Name": "MIX"
