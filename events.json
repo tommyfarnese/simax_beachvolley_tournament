@@ -35,7 +35,7 @@
           "WaitlistFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSd-bKHKNdkWr-TpaaqgwK5ve5_UrKTlzuHGzYlhShPgICHDig/viewform?usp=header",
           "DefaultStatus": "OPEN",
           "TeamWaitlistEnabled": true,
-          "SingleWaitlistEnabled": false,
+          "SingleWaitlistEnabled": true,
           "Category": {
             "Id": 3,
             "Name": "MIX"
