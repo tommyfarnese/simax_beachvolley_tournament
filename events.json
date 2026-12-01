@@ -76,6 +76,40 @@
           }
         }
       ]
+    },
+    {
+      "Id": 10,
+      "Title": "I Giorni della Merla",
+      "Date": "2027-01-30T00:00:00",
+      "Location": "PalaUno",
+      "Address": "Largo Antonio Balestra 5, Milano",
+      "PeriodLabel": "Pomeriggio",
+      "Tournaments": [
+        {
+          "Id": 22,
+          "SortOrder": 3,
+          "TabLabel": "2\u00D72 MIX",
+          "Title": "I Giorni della Merla",
+          "Format": "2\u00D72",
+          "StartTime": "14:00:00",
+          "EndTime": "18:30:00",
+          "Price": 25.00,
+          "MaxTeams": 16,
+          "Level": "Open",
+          "MinPlayers": 2,
+          "FormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSf7Y_1LkddG3BOdiao2Nq01T5F8yghEZIKn8i85klhn5tWYkA/viewform?usp=header",
+          "SingleRegistrationFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfX2EmExcGZ-kB8m3SjoKRjgcMfiOhbclP3ksNgNSNgYJVV3w/viewform?usp=header",
+          "SingleWaitlistFormUrl": "",
+          "WaitlistFormUrl": "",
+          "DefaultStatus": "OPEN",
+          "TeamWaitlistEnabled": false,
+          "SingleWaitlistEnabled": false,
+          "Category": {
+            "Id": 3,
+            "Name": "MIX"
+          }
+        }
+      ]
     }
   ]
 }
