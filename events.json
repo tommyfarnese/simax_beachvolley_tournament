@@ -118,7 +118,7 @@
           "StartTime": "11:00:00",
           "EndTime": "14:00:00",
           "Price": 25.00,
-          "MaxTeams": 8,
+          "MaxTeams": 6,
           "Level": "Open",
           "MinPlayers": 2,
           "FormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdON6021AO74KftIVdFvgJ-PlLsBB6yCZefHuyzW2KRwINmfA/viewform?usp=header",
