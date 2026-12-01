@@ -86,6 +86,30 @@
       "PeriodLabel": "Pomeriggio",
       "Tournaments": [
         {
+          "Id": 20,
+          "SortOrder": 1,
+          "TabLabel": "2\u00D72 MM",
+          "Title": "I Giorni della Merla",
+          "Format": "2\u00D72",
+          "StartTime": "11:00:00",
+          "EndTime": "14:00:00",
+          "Price": 25.00,
+          "MaxTeams": 6,
+          "Level": "Open",
+          "MinPlayers": 2,
+          "FormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSefisNVGVjix9XevLj4tcQEJlD6KQ9jaueaXMWWzZop3ntC3Q/viewform?usp=header",
+          "SingleRegistrationFormUrl": "",
+          "SingleWaitlistFormUrl": "",
+          "WaitlistFormUrl": "",
+          "DefaultStatus": "OPEN",
+          "TeamWaitlistEnabled": false,
+          "SingleWaitlistEnabled": false,
+          "Category": {
+            "Id": 1,
+            "Name": "Maschile"
+          }
+        },
+        {
           "Id": 22,
           "SortOrder": 3,
           "TabLabel": "2\u00D72 MIX",
