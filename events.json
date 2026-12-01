@@ -50,7 +50,32 @@
       "Location": "PalaUno",
       "Address": "Largo Antonio Balestra 5, Milano",
       "PeriodLabel": "Pomeriggio",
-      "Tournaments": []
+      "Tournaments": [
+        {
+          "Id": 19,
+          "SortOrder": 3,
+          "TabLabel": "2\u00D72 MIX",
+          "Title": "La Befana vien di Beach",
+          "Format": "2\u00D72",
+          "StartTime": "14:00:00",
+          "EndTime": "18:30:00",
+          "Price": 25.00,
+          "MaxTeams": 16,
+          "Level": "Open",
+          "MinPlayers": 2,
+          "FormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdzjuVvo8LEnP1axQW-VP3Jd8W9k7bbktP0bftBvS57HIaIcg/viewform?usp=header",
+          "SingleRegistrationFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfpf5ncAxGKuhvnZfxw6GWWHtWo8syPsS1RE5tRFud4CH1PZg/viewform?usp=header",
+          "SingleWaitlistFormUrl": "",
+          "WaitlistFormUrl": "",
+          "DefaultStatus": "OPEN",
+          "TeamWaitlistEnabled": false,
+          "SingleWaitlistEnabled": false,
+          "Category": {
+            "Id": 3,
+            "Name": "MIX"
+          }
+        }
+      ]
     }
   ]
 }
