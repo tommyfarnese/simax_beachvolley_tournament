@@ -110,6 +110,30 @@
           }
         },
         {
+          "Id": 21,
+          "SortOrder": 2,
+          "TabLabel": "2\u00D72 FF",
+          "Title": "I Giorni della Merla",
+          "Format": "2\u00D72",
+          "StartTime": "11:00:00",
+          "EndTime": "14:00:00",
+          "Price": 25.00,
+          "MaxTeams": 8,
+          "Level": "Open",
+          "MinPlayers": 2,
+          "FormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdON6021AO74KftIVdFvgJ-PlLsBB6yCZefHuyzW2KRwINmfA/viewform?usp=header",
+          "SingleRegistrationFormUrl": "",
+          "SingleWaitlistFormUrl": "",
+          "WaitlistFormUrl": "",
+          "DefaultStatus": "OPEN",
+          "TeamWaitlistEnabled": false,
+          "SingleWaitlistEnabled": false,
+          "Category": {
+            "Id": 2,
+            "Name": "Femminile"
+          }
+        },
+        {
           "Id": 22,
           "SortOrder": 3,
           "TabLabel": "2\u00D72 MIX",
