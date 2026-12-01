@@ -42,6 +42,15 @@
           }
         }
       ]
+    },
+    {
+      "Id": 9,
+      "Title": "La Befana vien di Beach",
+      "Date": "2027-01-09T00:00:00",
+      "Location": "PalaUno",
+      "Address": "Largo Antonio Balestra 5, Milano",
+      "PeriodLabel": "Pomeriggio",
+      "Tournaments": []
     }
   ]
 }
