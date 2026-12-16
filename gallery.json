@@ -1,6 +1,60 @@
 {
   "tournaments": [
 	{
+      "title": "Torneo del 11 Dicembre",
+      "date": "2026-12-11",
+      "location": "Pero Sporting Club, Pero",
+      "albumUrl": "https://drive.google.com/drive/folders/1WKKl5tWYyuWoXhFFi_dc8KOd1npmQxhP?usp=sharing",
+      "photos": [
+        "https://drive.google.com/file/d/1JYNZlnKlNjIiMRDZFU8sqJW9NWNmNZlD/view?usp=sharing",
+        "https://drive.google.com/file/d/1KROnka8xub-RkAQryqqnDpvKhVe2GxEU/view?usp=sharing",
+        "https://drive.google.com/file/d/1tw_XyEswFU5x-8pTcHmkSurBgYtGBp2D/view?usp=sharing",
+        "https://drive.google.com/file/d/1lBV7o59HIQojAqCEkm_5FKRxLrws2X6t/view?usp=sharing"
+      ],
+      "results": [
+        {
+          "category": "Gold",
+          "podium": [
+            {
+              "position": 1,
+              "team": "Christmas Destroyers",
+              "players": ["Api", "Bacilieri"]
+            },
+            {
+              "position": 2,
+              "team": "Gli zero fantasia",
+              "players": ["Cottarelli", "Gliorio"]
+            },
+            {
+              "position": 3,
+              "team": "",
+              "players": []
+            }
+          ]
+        },
+        {
+          "category": "Silver",
+          "podium": [
+            {
+              "position": 1,
+              "team": "Dolcini Zaccagnini",
+              "players": ["Dolcini", "Zaccagnini"]
+            },
+            {
+              "position": 2,
+              "team": "Marco Frao - Vicky Frao",
+              "players": ["Milano", "Perrone"]
+            },
+            {
+              "position": 3,
+              "team": "",
+              "players": []
+            }
+          ]
+        }
+      ]
+    },
+	{
       "title": "Torneo del 28 Novembre",
       "date": "2026-11-28",
       "location": "PalaUno, Milano",
